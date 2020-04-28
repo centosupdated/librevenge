@@ -2,7 +2,7 @@
 
 Name: librevenge
 Version: 0.0.4
-Release: 11%{?dist}
+Release: 12%{?dist}
 Summary: A base library for writing document import filters
 
 # src/lib/RVNGOLEStream.{h,cpp} are BSD
@@ -37,7 +37,7 @@ The %{name}-doc package contains documentation files for %{name}.
 
 %package gdb
 Summary: gdb pretty printers for %{name}
-Requires: gdb%{?_isa}
+Recommends: gdb
 Requires: python3-six
 Requires: %{name}%{?_isa} = %{version}-%{release}
 Supplements: %{name}-debuginfo%{?_isa} = %{version}-%{release}
@@ -98,6 +98,10 @@ make %{?_smp_mflags} check
 %{_datadir}/%{name}/python
 
 %changelog
+* Fri Jan 17 2020 Sergio Durigan Junior <sergiodj@redhat.com> - 0.0.4-12
+- Resolves: rhbz#1786466 Do not use %%{?_isa} for GDB dependency. Recommend
+  GDB, instead of requiring it.
+
 * Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 0.0.4-11
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
